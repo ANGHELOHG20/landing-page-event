@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSConfig Perú 2026 | Presentado por midudev</title>
+    <meta name="description" content="La conferencia de JavaScript más importante llega a Lima. Organizada por midudev.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        js: {
+                            base: '#f7df1e', // JS Yellow
+                            dark: '#323330', // JS Black
+                        },
+                        peru: {
+                            red: '#D91023'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(rgba(247, 223, 30, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        /* Mobile adjustment for hero pattern */
+        @media (min-width: 768px) {
+            .hero-pattern {
+                background-size: 40px 40px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/10 bg-slate-950/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between p-4">
+            <a href="#" class="flex items-center space-x-2 md:space-x-3 rtl:space-x-reverse z-50">
+                <div class="w-8 h-8 bg-js-base text-js-dark font-bold flex items-center justify-center rounded font-mono shadow-[0_0_10px_rgba(247,223,30,0.5)]">JS</div>
+                <span class="self-center text-lg md:text-xl font-bold whitespace-nowrap text-white">Config <span class="text-js-base">Perú</span></span>
+            </a>
+            
+            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-400 rounded-lg md:hidden hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-600 z-50" aria-controls="navbar-default" aria-expanded="false" id="menu-toggle">
+                <span class="sr-only">Abrir menú</span>
+                <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+
+            <!-- Mobile Menu: Absolute on mobile, Block on Desktop -->
+            <div class="hidden w-full md:block md:w-auto absolute md:relative top-16 md:top-0 left-0 bg-slate-950 md:bg-transparent border-b md:border-none border-gray-800 shadow-xl md:shadow-none" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 md:flex-row md:space-x-8 rtl:space-x-reverse">
+                    <li><a href="#inicio" class="block py-3 px-3 text-white bg-gray-800 md:bg-transparent md:text-js-base rounded md:p-0 text-center md:text-left mb-2 md:mb-0" aria-current="page">Inicio</a></li>
+                    <li><a href="#speakers" class="block py-3 px-3 text-gray-300 hover:text-white hover:bg-gray-800 md:hover:bg-transparent md:p-0 transition-colors text-center md:text-left rounded">Speakers</a></li>
+                    <li><a href="#agenda" class="block py-3 px-3 text-gray-300 hover:text-white hover:bg-gray-800 md:hover:bg-transparent md:p-0 transition-colors text-center md:text-left rounded">Agenda</a></li>
+                    <li><a href="#social-run" class="block py-3 px-3 text-gray-300 hover:text-white hover:bg-gray-800 md:hover:bg-transparent md:p-0 transition-colors text-center md:text-left rounded flex items-center justify-center gap-1">🏃 Social Run</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center hero-pattern pt-24 pb-12 md:pt-20">
+        <!-- Background Glow (Responsive Size) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-js-base/10 rounded-full blur-[80px] md:blur-[120px] -z-10"></div>
+
+        <div class="container mx-auto px-4 text-center z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20 text-xs md:text-sm font-mono mb-6 backdrop-blur-sm">
+                🚀 El evento del año en LATAM
+            </span>
+            
+            <!-- Responsive Font Sizes -->
+            <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight leading-tight md:leading-none">
+                JS<span class="text-js-base">Config</span> <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Perú 2026</span>
+            </h1>
+
+            <p class="text-lg md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto px-2">
+                La conferencia oficial de desarrollo web llega a Lima. <br class="hidden md:block"/>
+                Organizado y presentado por <span class="text-blue-400 font-bold whitespace-nowrap">@midudev</span>.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-10 md:mb-12 text-sm md:text-lg">
+                <div class="flex items-center gap-2 text-gray-300 bg-slate-900/50 px-4 py-2 rounded-full border border-gray-800 md:border-none md:bg-transparent">
+                    <svg class="w-5 h-5 text-js-base shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>19 de Junio, 2026</span>
+                </div>
+                <div class="hidden md:block w-1.5 h-1.5 rounded-full bg-gray-600"></div>
+                <div class="flex items-center gap-2 text-gray-300 bg-slate-900/50 px-4 py-2 rounded-full border border-gray-800 md:border-none md:bg-transparent">
+                    <svg class="w-5 h-5 text-peru-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Centro de Convenciones, Lima</span>
+                </div>
+            </div>
+
+            <!-- Countdown Grid (Responsive Columns) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto mb-10 md:mb-12" id="countdown">
+                <!-- Javascript fills this -->
+            </div>
+
+            <button onclick="document.getElementById('tickets-modal').classList.remove('hidden')" class="w-full md:w-auto bg-js-base text-black font-bold py-4 px-10 rounded-xl md:rounded-full text-lg hover:bg-yellow-300 transition-transform hover:scale-105 shadow-[0_0_20px_rgba(247,223,30,0.4)]">
+                Conseguir Tickets
+            </button>
+        </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section id="speakers" class="py-12 md:py-24 relative overflow-hidden bg-slate-950/50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-10 md:mb-16 text-center">Speakers <span class="text-js-base">Top Tier</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Host Card -->
+                <div class="glass-panel p-6 rounded-2xl relative group hover:border-js-base/50 transition-all duration-300">
+                    <div class="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-js-base text-black text-[10px] md:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider transform rotate-12 shadow-lg">Host & Organizer</div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mb-4 border-4 border-js-base shadow-lg">
+                            <img src="https://unavatar.io/midudev" alt="Midudev" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Miguel Ángel Durán</h3>
+                        <p class="text-blue-400 font-mono text-sm mb-4">@midudev</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Google Developer Expert, GitHub Star y creador de contenido. Te traerá las últimas novedades del ecosistema web.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Speaker 2 -->
+                <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-700 group-hover:border-white">
+                            <img src="https://i.pravatar.cc/300?img=5" alt="Carmen" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Carmen Vega</h3>
+                        <p class="text-gray-400 font-mono text-sm mb-4">Senior Frontend @ Vercel</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Optimizando Next.js al límite. Hablará sobre Server Actions y el futuro del renderizado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Speaker 3 -->
+                <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-700">
+                            <img src="https://i.pravatar.cc/300?img=11" alt="Diego" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Diego Torres</h3>
+                        <p class="text-gray-400 font-mono text-sm mb-4">Core Team @ Bun</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            JavaScript a la velocidad de la luz. ¿Es hora de migrar tu backend?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Speaker 4 -->
+                <div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-700">
+                            <img src="https://i.pravatar.cc/300?img=24" alt="Ana" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Ana Quispe</h3>
+                        <p class="text-gray-400 font-mono text-sm mb-4">UX Engineer @ Spotify</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Animaciones fluidas con CSS y JS. Creando experiencias inmersivas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mystery Speaker -->
+                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-center items-center border-dashed border-2 border-gray-800 min-h-[300px]">
+                    <div class="w-24 h-24 bg-gray-800 rounded-full flex items-center justify-center mb-4 text-4xl animate-bounce">
+                        ?
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-500">Pronto más anuncios</h3>
+                    <p class="text-sm text-gray-600 mt-2">¿Te gustaría dar una charla?</p>
+                    <a href="#" class="mt-4 text-js-base underline hover:text-white text-sm">Call for Papers</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Run Section -->
+    <section id="social-run" class="py-12 md:py-24 bg-gradient-to-b from-slate-900 to-blue-950 relative overflow-hidden">
+        <!-- Decoration elements -->
+        <div class="absolute right-0 top-0 w-full md:w-1/3 h-full bg-[url('https://images.unsplash.com/photo-1552674605-46955595a22d?q=80&w=2062&auto=format&fit=crop')] bg-cover bg-center opacity-5 md:opacity-10 blur-sm mix-blend-overlay"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <div class="md:w-1/2 order-1 md:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-6">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span class="font-bold uppercase tracking-wide text-xs md:text-sm">JSConfig Run Club</span>
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                        Networking <br/>
+                        <span class="text-blue-400">en movimiento</span>
+                    </h2>
+                    
+                    <p class="text-base md:text-lg text-gray-300 mb-6">
+                        Empezamos el día con energía. Únete a nuestro <strong>Social Run 5K</strong> por el malecón de Miraflores. No importa tu ritmo, lo importante es conectar con la comunidad.
+                    </p>
+
+                    <ul class="space-y-4 mb-8 text-sm md:text-base">
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">📍</div>
+                            <div>
+                                <strong class="block text-white">Punto de encuentro</strong>
+                                <span class="text-gray-400">Parque del Amor, Miraflores</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">⏰</div>
+                            <div>
+                                <strong class="block text-white">Hora</strong>
+                                <span class="text-gray-400">19 de Junio, 6:30 AM (Antes del evento)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">👕</div>
+                            <div>
+                                <strong class="block text-white">Kit Runner</strong>
+                                <span class="text-gray-400">Camiseta oficial JSConfig + Medalla finisher</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <button class="w-full md:w-auto px-8 py-3 bg-white text-blue-900 font-bold rounded-lg hover:bg-gray-200 transition-colors shadow-lg shadow-blue-900/20">
+                        Registrarme al Run (Gratis)
+                    </button>
+                </div>
+                
+                <div class="md:w-1/2 w-full order-2 md:order-2 relative px-4 md:px-0">
+                    <!-- Stylized Map Graphic Placeholder -->
+                    <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700 shadow-2xl md:rotate-2 hover:rotate-0 transition-transform duration-500 mx-auto max-w-sm md:max-w-none">
+                        <div class="aspect-video bg-slate-900 rounded-lg overflow-hidden relative">
+                             <!-- Simple CSS Map representation -->
+                             <div class="absolute inset-0 bg-slate-900">
+                                <div class="absolute top-1/2 left-0 w-full h-2 bg-slate-800 -rotate-3"></div> <!-- Road -->
+                                <div class="absolute top-1/2 left-0 w-full h-1 bg-blue-500/50 -rotate-3 animate-pulse"></div> <!-- Path -->
+                                
+                                <!-- Route markers -->
+                                <div class="absolute top-[45%] left-[20%] w-4 h-4 bg-green-500 rounded-full border-2 border-white z-10 animate-bounce"></div>
+                                <div class="absolute top-[55%] left-[80%] w-4 h-4 bg-red-500 rounded-full border-2 border-white z-10"></div>
+                                
+                                <div class="absolute bottom-4 right-4 bg-black/50 backdrop-blur px-3 py-1 rounded text-xs text-white font-mono border border-white/10">
+                                    5.02 KM • 00:30:00
+                                </div>
+                             </div>
+                             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="text-slate-700 font-black text-6xl opacity-20">MAPA</span>
+                             </div>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <div class="flex -space-x-2">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-800" src="https://i.pravatar.cc/100?img=3" alt="">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-800" src="https://i.pravatar.cc/100?img=4" alt="">
+                                <img class="w-8 h-8 rounded-full border-2 border-slate-800" src="https://i.pravatar.cc/100?img=8" alt="">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-800 bg-slate-700 text-[10px] flex items-center justify-center text-white font-bold">+120</div>
+                            </div>
+                            <span class="text-xs text-blue-400 font-bold">YA INSCRITOS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda Section -->
+    <section id="agenda" class="py-12 md:py-24">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-10 md:mb-16 text-center">Agenda <span class="text-gray-600">del Evento</span></h2>
+            
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-700 before:to-transparent">
+                
+                <!-- Item 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 group-[.is-active]:bg-js-base group-[.is-active]:text-slate-900 group-[.is-active]:border-js-base shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold text-xs md:text-sm">
+                        08:00
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-800 bg-slate-900/50 shadow hover:border-js-base/30 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between space-y-1 sm:space-y-0 sm:space-x-2 mb-1">
+                            <div class="font-bold text-white text-base md:text-lg">Registro & Desayuno</div>
+                        </div>
+                        <div class="text-slate-400 text-sm">Recoge tu badge, swag y toma café peruano del bueno.</div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold text-xs md:text-sm">
+                        09:30
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-js-base bg-slate-900/80 shadow-[0_0_15px_rgba(247,223,30,0.1)]">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between space-y-1 sm:space-y-0 sm:space-x-2 mb-1">
+                            <div class="font-bold text-js-base text-base md:text-lg">Keynote: El estado de la Web</div>
+                            <span class="inline-block w-fit text-[10px] bg-js-base text-black px-2 py-0.5 rounded font-bold uppercase">Main Stage</span>
+                        </div>
+                        <div class="text-white text-sm mb-2">Con <span class="font-bold">midudev</span></div>
+                        <div class="text-slate-400 text-sm">Un recorrido por lo que se viene en 2026 y más allá.</div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold text-xs md:text-sm">
+                        11:00
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-800 bg-slate-900/50 shadow hover:border-white/20 transition-colors">
+                        <div class="flex items-center justify-between space-x-2 mb-1">
+                            <div class="font-bold text-white text-base md:text-lg">Break & Networking</div>
+                        </div>
+                        <div class="text-slate-400 text-sm">Espacio para conectar y visitar los stands de sponsors.</div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold text-xs md:text-sm">
+                        11:30
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-800 bg-slate-900/50 shadow hover:border-white/20 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between space-y-1 sm:space-y-0 sm:space-x-2 mb-1">
+                            <div class="font-bold text-white text-base md:text-lg">Charlas Técnicas</div>
+                            <span class="inline-block w-fit text-[10px] bg-slate-700 text-white px-2 py-0.5 rounded">Track A & B</span>
+                        </div>
+                        <div class="text-slate-400 text-sm">React Server Components Avanzado / IA en el Frontend.</div>
+                    </div>
+                </div>
+
+                 <!-- Item 5 -->
+                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold text-xs md:text-sm">
+                        13:00
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-800 bg-slate-900/50 shadow hover:border-white/20 transition-colors">
+                        <div class="flex items-center justify-between space-x-2 mb-1">
+                            <div class="font-bold text-white text-base md:text-lg">Almuerzo Gastronómico</div>
+                        </div>
+                        <div class="text-slate-400 text-sm">Lomo Saltado, Ceviche y opciones Veggies.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8 md:py-12 border-t border-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold font-mono text-js-base">JSConfig <span class="text-white">Perú</span></h3>
+                    <p class="text-gray-500 mt-2 text-sm">Code, Community & Culture.</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter/X</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Discord</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600 gap-4">
+                <p>&copy; 2026 JSConfig Perú. Organizado con ❤️ por midudev.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-gray-400">Código de Conducta</a>
+                    <a href="#" class="hover:text-gray-400">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Mockup -->
+    <div id="tickets-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div class="fixed inset-0 bg-black bg-opacity-80 transition-opacity backdrop-blur-sm" aria-hidden="true" onclick="document.getElementById('tickets-modal').classList.add('hidden')"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-slate-900 rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gray-700">
+                <div class="bg-slate-900 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-xl leading-6 font-bold text-white mb-2" id="modal-title">
+                                Early Bird Tickets
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-400 mb-4">
+                                    Las entradas estarán disponibles pronto. ¡Déjanos tu correo para avisarte y obtén un 10% de descuento!
+                                </p>
+                                <input type="email" placeholder="tu@email.com" class="w-full bg-slate-800 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-js-base focus:ring-1 focus:ring-js-base transition-all">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 px-4 py-3 sm:px-6 flex flex-col sm:flex-row-reverse gap-2 sm:gap-0">
+                    <button type="button" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-js-base text-base font-medium text-black hover:bg-yellow-300 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm transition-colors" onclick="document.getElementById('tickets-modal').classList.add('hidden')">
+                        Notificarme
+                    </button>
+                    <button type="button" class="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-600 shadow-sm px-4 py-2 bg-transparent text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors" onclick="document.getElementById('tickets-modal').classList.add('hidden')">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        // Navbar Toggle
+        const btn = document.getElementById('menu-toggle');
+        const menu = document.getElementById('navbar-default');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link (Mobile UX)
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Countdown Logic
+        const targetDate = new Date('June 19, 2026 09:00:00').getTime();
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const createTimeBlock = (value, label) => `
+                <div class="glass-panel p-2 md:p-4 rounded-xl text-center">
+                    <div class="text-2xl md:text-5xl font-mono font-bold text-white mb-1">${value}</div>
+                    <div class="text-[10px] md:text-xs uppercase tracking-widest text-gray-500">${label}</div>
+                </div>
+            `;
+
+            document.getElementById('countdown').innerHTML = 
+                createTimeBlock(days, 'Días') +
+                createTimeBlock(hours, 'Horas') +
+                createTimeBlock(minutes, 'Mins') +
+                createTimeBlock(seconds, 'Segs');
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<div class="col-span-4 text-center text-xl md:text-3xl font-bold text-js-base">¡El evento ha comenzado!</div>';
+            }
+        };
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+    </script>
+</body>
+</html>
